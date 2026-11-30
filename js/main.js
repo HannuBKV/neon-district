@@ -44,7 +44,8 @@
     if (stored === 'low' || stored === 'medium' || stored === 'high') return stored;
     var mem = navigator.deviceMemory || 8;
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (mem <= 4 || (mobile && mem < 8)) return 'low';
+    if (mem <= 2) return 'low';
+    if (mobile && mem <= 4) return 'low';
     if (mobile) return 'medium';
     return 'high';
   }
